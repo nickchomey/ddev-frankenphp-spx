@@ -1,0 +1,9 @@
+# SPX enable/disable scripts for FrankenPHP (PHP-ZTS)
+# SPX is installed via php-zts-spx package in config.frankenphp-spx.yaml
+# Uses phpenmod/phpdismod like other extensions (xdebug, xhprof)
+ADD enable_spx disable_spx /usr/local/bin/
+RUN chmod +x /usr/local/bin/enable_spx /usr/local/bin/disable_spx
+
+# Disable SPX by default (use 'ddev spx on' to enable)
+RUN phpdismod spx
+

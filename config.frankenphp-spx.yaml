@@ -1,0 +1,4 @@
+#ddev-generated
+# Added by ddev-frankenphp-spx addon
+webimage_extra_packages:
+  - php-zts-spx

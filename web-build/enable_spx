@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+export PATH=$PATH:/usr/sbin:/sbin
+phpenmod spx
+supervisorctl restart 'webextradaemons:*' 2>/dev/null || true
+echo "Enabled SPX"

@@ -1,0 +1,38 @@
+name: ddev-frankenphp-spx
+
+# SPX PHP Profiler extension for ddev-frankenphp
+# Requires: ddev-frankenphp addon
+#
+# Usage:
+#   ddev spx on      - Enable SPX profiler
+#   ddev spx off     - Disable SPX profiler
+#   ddev spx toggle  - Toggle SPX state
+#   ddev spx status  - Show current state
+#
+# Web UI: https://<project>.ddev.site/?SPX_KEY=dev&SPX_UI_URI=/
+
+pre_install_actions:
+  - |
+    #ddev-description:Checking ddev-frankenphp is installed
+    if [ ! -f "${DDEV_APPROOT}/.ddev/config.frankenphp.yaml" ]; then
+      echo "Error: ddev-frankenphp addon is required but not installed."
+      echo "Install it first with: ddev add-on get ddev/ddev-frankenphp"
+      exit 2
+    fi
+
+project_files:
+  - config.frankenphp-spx.yaml
+  - commands/web/spx
+  - php/spx-settings.ini
+  - web-build/enable_spx
+  - web-build/disable_spx
+  - web-build/Dockerfile.frankenphp-spx
+
+
+removal_actions:
+  - rm -f "${DDEV_APPROOT}/.ddev/config.frankenphp-spx.yaml"
+  - rm -f "${DDEV_APPROOT}/.ddev/commands/web/spx"
+  - rm -f "${DDEV_APPROOT}/.ddev/php/spx-settings.ini"
+  - rm -f "${DDEV_APPROOT}/.ddev/web-build/enable_spx"
+  - rm -f "${DDEV_APPROOT}/.ddev/web-build/disable_spx"
+  - rm -f "${DDEV_APPROOT}/.ddev/web-build/Dockerfile.frankenphp-spx"
